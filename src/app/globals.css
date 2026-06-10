@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Football-themed color palette */
+  --color-pitch-50: #f0fdf4;
+  --color-pitch-100: #dcfce7;
+  --color-pitch-200: #bbf7d0;
+  --color-pitch-300: #86efac;
+  --color-pitch-400: #4ade80;
+  --color-pitch-500: #22c55e;
+  --color-pitch-600: #16a34a;
+  --color-pitch-700: #15803d;
+  --color-pitch-800: #166534;
+  --color-pitch-900: #14532d;
+  --color-pitch-950: #052e16;
+
+  --color-kit-white: #ffffff;
+  --color-kit-light: #f8fafc;
+
+  --color-stadium-50: #f8fafc;
+  --color-stadium-100: #f1f5f9;
+  --color-stadium-200: #e2e8f0;
+  --color-stadium-300: #cbd5e1;
+  --color-stadium-400: #94a3b8;
+  --color-stadium-500: #64748b;
+  --color-stadium-600: #475569;
+  --color-stadium-700: #334155;
+  --color-stadium-800: #1e293b;
+  --color-stadium-900: #0f172a;
+  --color-stadium-950: #020617;
+
+  --color-gold: #f59e0b;
+  --color-silver: #9ca3af;
+  --color-bronze: #d97706;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}

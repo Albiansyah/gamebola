@@ -1,0 +1,36 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Scaffold the Next.js project with all required dependencies and configure the development environment. This establishes the foundation: Next.js App Router with TypeScript, Tailwind CSS, Zustand, Prisma, and project structure.",
+  "status": "in_progress",
+  "steps": [
+    "Initialize Next.js project in /projects/sandbox/gamebola using create-next-app with: --typescript --tailwind --eslint --app --src-dir --import-alias '@/*' --use-npm. Use non-interactive mode to avoid prompts.",
+    "Install runtime dependencies: zustand @supabase/supabase-js",
+    "Install dev dependencies: prisma",
+    "Install @prisma/client as a runtime dependency",
+    "Initialize Prisma with: npx prisma init --datasource-provider postgresql",
+    "Create the project directory structure: src/engine/, src/stores/, src/components/ui/, src/components/game/, src/lib/, src/types/",
+    "Create src/lib/supabase.ts with Supabase client initialization (using environment variables NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY)",
+    "Create src/lib/prisma.ts with a singleton Prisma client pattern for Next.js (avoiding multiple instances in dev)",
+    "Create .env.example with all required environment variables documented (DATABASE_URL, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY)",
+    "Update .gitignore to include .env, .env.local, node_modules, .next, and prisma generated files patterns",
+    "Configure tailwind.config.ts to include a custom color palette suitable for a football game theme (greens, whites, dark accents)",
+    "Verify the project builds successfully with 'npm run build'"
+  ],
+  "acceptance_criteria": [
+    "Running 'npm run build' succeeds without errors",
+    "Running 'npm run lint' passes",
+    "All directories exist: src/engine/, src/stores/, src/components/ui/, src/components/game/, src/lib/, src/types/",
+    "Prisma schema file exists at prisma/schema.prisma with PostgreSQL datasource configured",
+    "src/lib/supabase.ts exports a configured Supabase client",
+    "src/lib/prisma.ts exports a singleton Prisma client",
+    ".env.example contains all required environment variables"
+  ],
+  "verification": [
+    "cd /projects/sandbox/gamebola && npm run build",
+    "cd /projects/sandbox/gamebola && npm run lint",
+    "ls /projects/sandbox/gamebola/src/engine /projects/sandbox/gamebola/src/stores /projects/sandbox/gamebola/src/lib /projects/sandbox/gamebola/src/types"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
