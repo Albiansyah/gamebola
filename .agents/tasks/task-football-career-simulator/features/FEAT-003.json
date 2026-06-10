@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Implement the core game engine: match simulation, season management, transfer system, and player progression. All logic runs client-side for instant calculations. This is the heart of the game - pure TypeScript logic with no UI dependencies.",
+  "status": "in_progress",
+  "steps": [
+    "Create src/engine/rng.ts - Seeded random number generator for deterministic simulation",
+    "Create src/engine/match.ts - Match simulation engine that takes two lineups and tactics, produces a MatchResult with events and stats",
+    "Create src/engine/season.ts - Season management: fixture generation (round-robin), standings computation, match week advancement",
+    "Create src/engine/transfer.ts - Transfer system: player valuation, offer evaluation, transfer window logic",
+    "Create src/engine/player.ts - Player progression: growth/decline based on age, training, match experience",
+    "Create src/engine/index.ts - Re-export all engine modules",
+    "Verify npm run build passes with all engine modules"
+  ],
+  "acceptance_criteria": [
+    "Match simulation produces deterministic results given same seed",
+    "Match engine generates realistic events (goals, cards, saves, etc.) and stats",
+    "Season module generates complete round-robin fixtures for any number of clubs",
+    "Season module correctly updates standings after match results",
+    "Transfer engine evaluates offers considering player value, club finances, and squad needs",
+    "Player progression adjusts attributes based on age curve and performance",
+    "All engine code is pure TypeScript with no React/Next.js/Node.js-only dependencies",
+    "npm run build passes without errors",
+    "All types from src/types/ are properly imported and used"
+  ],
+  "verification": [
+    "cd /projects/sandbox/gamebola && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": null
+}
