@@ -2,7 +2,7 @@
   "id": "FEAT-005",
   "type": "feat",
   "description": "Build the game UI with Next.js App Router pages: landing page, game mode selection, main game dashboard, match view, squad management, transfer market, league table, and player career views. All pages use Tailwind CSS with a football theme and are responsive.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Update src/app/layout.tsx with game metadata and dark theme styling",
     "Replace src/app/page.tsx with game landing page (hero, start game button)",
@@ -35,5 +35,5 @@
     "cd /projects/sandbox/gamebola && npm run build"
   ],
   "blocked_reason": null,
-  "findings": null
+  "findings": "All 8 game UI pages implemented: landing page, new-game setup, game dashboard, squad management, match view, transfer market, league table, and career overview. All pages use the football-themed color palette (pitch-*, stadium-*, kit-*). All interactive pages include 'use client' directive. All pages render gracefully without game state (show placeholder with link to new-game). The SortHeader component was refactored from a nested component to a render function (renderSortHeader) to satisfy the react-hooks/static-components ESLint rule. Build and lint pass with zero errors."
 }
