@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "chore",
   "description": "Scaffold the Next.js project with all required dependencies and configure the development environment. This establishes the foundation: Next.js App Router with TypeScript, Tailwind CSS, Zustand, Prisma, and project structure.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Initialize Next.js project in /projects/sandbox/gamebola using create-next-app with: --typescript --tailwind --eslint --app --src-dir --import-alias '@/*' --use-npm. Use non-interactive mode to avoid prompts.",
     "Install runtime dependencies: zustand @supabase/supabase-js",
@@ -32,5 +32,5 @@
     "ls /projects/sandbox/gamebola/src/engine /projects/sandbox/gamebola/src/stores /projects/sandbox/gamebola/src/lib /projects/sandbox/gamebola/src/types"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Prisma v7.8.0 requires a driver adapter (no longer supports direct connection strings). Used @prisma/adapter-pg with PrismaPg adapter. Tailwind v4 uses CSS @theme directive instead of tailwind.config.ts. Next.js 16.2.9 with Turbopack. Generated Prisma client output path is src/generated/prisma (already in .gitignore). The import path for PrismaClient is @/generated/prisma/client (not @/generated/prisma)."
 }
