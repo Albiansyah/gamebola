@@ -1,8 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -10,4 +8,341 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// ─── Enums ──────────────────────────────────────────────────────────────────────
+
+enum Position {
+  GK
+  CB
+  LB
+  RB
+  CDM
+  CM
+  CAM
+  LM
+  RM
+  LW
+  RW
+  ST
+  CF
+}
+
+enum Foot {
+  LEFT
+  RIGHT
+  BOTH
+}
+
+enum ContractStatus {
+  ACTIVE
+  EXPIRED
+  TERMINATED
+  FREE_AGENT
+}
+
+enum MatchStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  POSTPONED
+}
+
+enum TransferStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  COMPLETED
+  CANCELLED
+}
+
+enum ManagerRole {
+  HEAD_COACH
+  ASSISTANT_COACH
+  CARETAKER
+}
+
+enum CompetitionType {
+  LEAGUE
+  CUP
+  FRIENDLY
+}
+
+enum TransferType {
+  PERMANENT
+  LOAN
+  FREE
+  RELEASE
+}
+
+// ─── Models ─────────────────────────────────────────────────────────────────────
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  username  String     @unique
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+  saveGames SaveGame[]
+
+  @@map("users")
+}
+
+model SaveGame {
+  id             String          @id @default(uuid())
+  userId         String          @map("user_id")
+  name           String
+  currentDate    DateTime        @map("current_date")
+  currentSeason  Int             @map("current_season")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clubs          Club[]
+  players        Player[]
+  leagues        League[]
+  seasons        Season[]
+  matches        Match[]
+  transfers      Transfer[]
+  managerCareers ManagerCareer[]
+  playerCareers  PlayerCareer[]
+
+  @@index([userId])
+  @@map("save_games")
+}
+
+model Club {
+  id              String          @id @default(uuid())
+  saveGameId      String          @map("save_game_id")
+  name            String
+  shortName       String          @map("short_name")
+  city            String
+  country         String
+  reputation      Int             @default(50)
+  budget          BigInt          @default(0)
+  wageBudget      BigInt          @default(0) @map("wage_budget")
+  stadiumName     String?         @map("stadium_name")
+  stadiumCapacity Int?            @map("stadium_capacity")
+  primaryColor    String?         @map("primary_color")
+  secondaryColor  String?         @map("secondary_color")
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+  saveGame        SaveGame        @relation(fields: [saveGameId], references: [id], onDelete: Cascade)
+  players         Player[]
+  homeMatches     Match[]         @relation("home_club")
+  awayMatches     Match[]         @relation("away_club")
+  standings       Standing[]
+  transfersFrom   Transfer[]      @relation("transfer_from_club")
+  transfersTo     Transfer[]      @relation("transfer_to_club")
+  managerCareers  ManagerCareer[]
+
+  @@index([saveGameId])
+  @@index([saveGameId, name])
+  @@map("clubs")
+}
+
+model Player {
+  id              String         @id @default(uuid())
+  saveGameId      String         @map("save_game_id")
+  clubId          String?        @map("club_id")
+  firstName       String         @map("first_name")
+  lastName        String         @map("last_name")
+  dateOfBirth     DateTime       @map("date_of_birth")
+  nationality     String
+  position        Position
+  secondPosition  Position?      @map("second_position")
+  preferredFoot   Foot           @map("preferred_foot")
+  contractStatus  ContractStatus @default(FREE_AGENT) @map("contract_status")
+  contractExpiry  DateTime?      @map("contract_expiry")
+  wage            Int            @default(0)
+  marketValue     BigInt         @default(0) @map("market_value")
+  // Attributes (1-99 scale)
+  pace            Int            @default(50)
+  shooting        Int            @default(50)
+  passing         Int            @default(50)
+  dribbling       Int            @default(50)
+  defending       Int            @default(50)
+  physical        Int            @default(50)
+  goalkeeping     Int            @default(50)
+  stamina         Int            @default(50)
+  morale          Int            @default(50)
+  fitness         Int            @default(100)
+  potential       Int            @default(50)
+  overallRating   Int            @default(50) @map("overall_rating")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+  saveGame        SaveGame       @relation(fields: [saveGameId], references: [id], onDelete: Cascade)
+  club            Club?          @relation(fields: [clubId], references: [id], onDelete: SetNull)
+  transfersOut    Transfer[]     @relation("transfer_player")
+  playerCareers   PlayerCareer[]
+
+  @@index([saveGameId])
+  @@index([clubId])
+  @@index([saveGameId, position])
+  @@index([saveGameId, nationality])
+  @@map("players")
+}
+
+model League {
+  id             String   @id @default(uuid())
+  saveGameId     String   @map("save_game_id")
+  name           String
+  country        String
+  tier           Int      @default(1)
+  competitionType CompetitionType @default(LEAGUE) @map("competition_type")
+  reputation     Int      @default(50)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  saveGame       SaveGame @relation(fields: [saveGameId], references: [id], onDelete: Cascade)
+  seasons        Season[]
+
+  @@index([saveGameId])
+  @@index([saveGameId, country])
+  @@map("leagues")
+}
+
+model Season {
+  id         String     @id @default(uuid())
+  saveGameId String     @map("save_game_id")
+  leagueId   String     @map("league_id")
+  year       Int
+  isActive   Boolean    @default(false) @map("is_active")
+  startDate  DateTime   @map("start_date")
+  endDate    DateTime   @map("end_date")
+  createdAt  DateTime   @default(now()) @map("created_at")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+  saveGame   SaveGame   @relation(fields: [saveGameId], references: [id], onDelete: Cascade)
+  league     League     @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  standings  Standing[]
+  matches    Match[]
+
+  @@index([saveGameId])
+  @@index([leagueId])
+  @@index([saveGameId, isActive])
+  @@map("seasons")
+}
+
+model Standing {
+  id             String   @id @default(uuid())
+  seasonId       String   @map("season_id")
+  clubId         String   @map("club_id")
+  position       Int      @default(0)
+  played         Int      @default(0)
+  won            Int      @default(0)
+  drawn          Int      @default(0)
+  lost           Int      @default(0)
+  goalsFor       Int      @default(0) @map("goals_for")
+  goalsAgainst   Int      @default(0) @map("goals_against")
+  goalDifference Int      @default(0) @map("goal_difference")
+  points         Int      @default(0)
+  form           String   @default("") // Last 5 results e.g. "WWDLW"
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  season         Season   @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  club           Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@unique([seasonId, clubId])
+  @@index([seasonId])
+  @@index([clubId])
+  @@index([seasonId, points])
+  @@map("standings")
+}
+
+model Match {
+  id            String      @id @default(uuid())
+  saveGameId    String      @map("save_game_id")
+  seasonId      String      @map("season_id")
+  homeClubId    String      @map("home_club_id")
+  awayClubId    String      @map("away_club_id")
+  matchDate     DateTime    @map("match_date")
+  status        MatchStatus @default(SCHEDULED)
+  homeGoals     Int?        @map("home_goals")
+  awayGoals     Int?        @map("away_goals")
+  attendance    Int?
+  matchWeek     Int         @map("match_week")
+  events        Json?       // Stored match events (goals, cards, subs)
+  stats         Json?       // Match statistics (possession, shots, etc.)
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+  saveGame      SaveGame    @relation(fields: [saveGameId], references: [id], onDelete: Cascade)
+  season        Season      @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  homeClub      Club        @relation("home_club", fields: [homeClubId], references: [id], onDelete: Cascade)
+  awayClub      Club        @relation("away_club", fields: [awayClubId], references: [id], onDelete: Cascade)
+
+  @@index([saveGameId])
+  @@index([seasonId])
+  @@index([homeClubId])
+  @@index([awayClubId])
+  @@index([seasonId, matchWeek])
+  @@index([saveGameId, status])
+  @@map("matches")
+}
+
+model Transfer {
+  id           String         @id @default(uuid())
+  saveGameId   String         @map("save_game_id")
+  playerId     String         @map("player_id")
+  fromClubId   String?        @map("from_club_id")
+  toClubId     String?        @map("to_club_id")
+  type         TransferType
+  fee          BigInt         @default(0)
+  wage         Int            @default(0)
+  status       TransferStatus @default(PENDING)
+  transferDate DateTime       @map("transfer_date")
+  loanEndDate  DateTime?      @map("loan_end_date")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+  saveGame     SaveGame       @relation(fields: [saveGameId], references: [id], onDelete: Cascade)
+  player       Player         @relation("transfer_player", fields: [playerId], references: [id], onDelete: Cascade)
+  fromClub     Club?          @relation("transfer_from_club", fields: [fromClubId], references: [id], onDelete: SetNull)
+  toClub       Club?          @relation("transfer_to_club", fields: [toClubId], references: [id], onDelete: SetNull)
+
+  @@index([saveGameId])
+  @@index([playerId])
+  @@index([saveGameId, status])
+  @@map("transfers")
+}
+
+model ManagerCareer {
+  id         String      @id @default(uuid())
+  saveGameId String      @map("save_game_id")
+  clubId     String      @map("club_id")
+  name       String
+  role       ManagerRole @default(HEAD_COACH)
+  startDate  DateTime    @map("start_date")
+  endDate    DateTime?   @map("end_date")
+  isPlayer   Boolean     @default(false) @map("is_player")
+  reputation Int         @default(50)
+  createdAt  DateTime    @default(now()) @map("created_at")
+  updatedAt  DateTime    @updatedAt @map("updated_at")
+  saveGame   SaveGame    @relation(fields: [saveGameId], references: [id], onDelete: Cascade)
+  club       Club        @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@index([saveGameId])
+  @@index([clubId])
+  @@map("manager_careers")
+}
+
+model PlayerCareer {
+  id         String   @id @default(uuid())
+  saveGameId String   @map("save_game_id")
+  playerId   String   @map("player_id")
+  seasonYear Int      @map("season_year")
+  clubName   String   @map("club_name")
+  appearances Int     @default(0)
+  goals      Int      @default(0)
+  assists    Int      @default(0)
+  cleanSheets Int     @default(0) @map("clean_sheets")
+  yellowCards Int     @default(0) @map("yellow_cards")
+  redCards   Int      @default(0) @map("red_cards")
+  avgRating  Float    @default(0) @map("avg_rating")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  saveGame   SaveGame @relation(fields: [saveGameId], references: [id], onDelete: Cascade)
+  player     Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([playerId, seasonYear])
+  @@index([saveGameId])
+  @@index([playerId])
+  @@map("player_careers")
 }

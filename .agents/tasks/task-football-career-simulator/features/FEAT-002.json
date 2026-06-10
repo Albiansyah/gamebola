@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Define the complete Prisma database schema for the Football Career Simulator covering users, save games, clubs, players, leagues, seasons, matches, and transfers. Also define the core TypeScript types used by the game engine.",
+  "status": "in_progress",
+  "steps": [
+    "Define comprehensive Prisma schema with all game models (User, SaveGame, Club, Player, League, Season, Standing, Match, Transfer, ManagerCareer, PlayerCareer) with proper enums, relations, and indexes",
+    "Create src/types/game.ts with client-side TypeScript interfaces mirroring DB models",
+    "Create src/types/engine.ts with match simulation types",
+    "Create src/types/index.ts re-exporting all types",
+    "Run npx prisma generate to validate schema",
+    "Verify npm run build passes"
+  ],
+  "acceptance_criteria": [
+    "Prisma schema defines all models: User, SaveGame, Club, Player, League, Season, Standing, Match, Transfer, ManagerCareer, PlayerCareer",
+    "All models have proper relations with foreign keys",
+    "Appropriate indexes exist on frequently queried fields",
+    "Enums are defined for: Position, Foot, ContractStatus, MatchStatus, TransferStatus, ManagerRole",
+    "src/types/game.ts exports TypeScript interfaces for all game entities",
+    "src/types/engine.ts exports types for match simulation (MatchEvent, MatchState, SimulationConfig, etc.)",
+    "src/types/index.ts re-exports from game.ts and engine.ts",
+    "npx prisma generate runs without errors",
+    "npm run build passes without errors"
+  ],
+  "verification": [
+    "cd /projects/sandbox/gamebola && npx prisma generate",
+    "cd /projects/sandbox/gamebola && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": null
+}
