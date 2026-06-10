@@ -1,0 +1,39 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Build the game UI with Next.js App Router pages: landing page, game mode selection, main game dashboard, match view, squad management, transfer market, league table, and player career views. All pages use Tailwind CSS with a football theme and are responsive.",
+  "status": "in_progress",
+  "steps": [
+    "Update src/app/layout.tsx with game metadata and dark theme styling",
+    "Replace src/app/page.tsx with game landing page (hero, start game button)",
+    "Create src/app/new-game/page.tsx - game setup (select club, enter manager name)",
+    "Create src/app/game/layout.tsx - shared game layout with navigation sidebar",
+    "Create src/app/game/page.tsx - main game dashboard (club info, next match, standing summary)",
+    "Create src/app/game/squad/page.tsx - squad management page (player list, stats, positions)",
+    "Create src/app/game/match/page.tsx - match view (live match simulation, events, scores)",
+    "Create src/app/game/transfers/page.tsx - transfer market page (available players, offers)",
+    "Create src/app/game/table/page.tsx - league standings table",
+    "Create src/app/game/career/page.tsx - player career stats view",
+    "Verify npm run build passes with all pages"
+  ],
+  "acceptance_criteria": [
+    "Landing page renders with game branding and 'New Game' call-to-action",
+    "New game page allows selecting a club and entering manager name",
+    "Game dashboard shows club info, season progress, and quick actions",
+    "Squad page displays player table with positions, ratings, and attributes",
+    "Match page shows match scores, events timeline, and team stats",
+    "Transfer market page lists available players with filtering",
+    "League table page shows full standings with form indicators",
+    "Career page shows season-by-season player/manager statistics",
+    "All pages are responsive (mobile + desktop)",
+    "All pages use the football color palette (pitch, stadium, kit colors)",
+    "All interactive components have 'use client' directive",
+    "All pages render correctly without game state (empty/placeholder states)",
+    "npm run build passes without errors"
+  ],
+  "verification": [
+    "cd /projects/sandbox/gamebola && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": null
+}
