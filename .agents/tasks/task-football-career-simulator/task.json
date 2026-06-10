@@ -1,0 +1,14 @@
+{
+  "task_id": "task-football-career-simulator",
+  "task_description": "Build a Football Career Simulator - a text-based strategy game with Next.js App Router, TypeScript, Tailwind CSS, Zustand state management, and Prisma/Supabase for persistent saves. Features Manager Career mode (club management, transfers, tactics) and Player Career mode (character creation, training, progression). Implements a tiered league system from ASEAN to elite European leagues.",
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null,
+  "verification": {
+    "build": "pass",
+    "tests": "skipped",
+    "test_quality": "skipped",
+    "docker_build": "skipped",
+    "summary": "npm run build succeeds (TypeScript compilation + Next.js static page generation for all 8 routes). npm run lint passes with zero errors. No test suite was configured for this greenfield project (testing was not part of the user requirements). No Dockerfile present."
+  }
+}
